@@ -1,0 +1,107 @@
+# upstream 追従・キー設定移植の方針
+
+作成日: 2026-12-29
+
+## 目的
+
+- fork 元（upstream: `hitsmaxft/zmk-keyboard-cornix`）の最新状態（Zephyr 4.1 / ZMK main ベース）に追従する。
+- 現在ビルド・利用できている環境（ZMK v0.3.0 ベース）は**壊さず残す**。
+- 自分のキー設定（keymap 等）だけを新ベースへ移植する。
+
+## 現状の整理
+
+| 項目 | 自分の fork（現行） | upstream/main（2026-08 時点） |
+| --- | --- | --- |
+| 分岐点 | `d73085f` Pin zmk to v0.3.0 (2025-12-19) | そこから 22 コミット先行 |
+| ZMK | `v0.3.0` 固定 | `main` |
+| Zephyr | 3.5 系 | 4.1 |
+| ボード定義 | `boards/arm/cornix/` | `boards/jzf/cornix/`（HWMv2、`board.yml` 追加） |
+| build.yaml のボード名 | `cornix_left` 等 | `cornix_left//zmk` 等 |
+| 追加モジュール | rgbled-widget, dongle-display(hitsmaxft), dongle-screen | dongle-display(englmaxi), cormoran 系 DYA Studio モジュール群。rgbled-widget / dongle-screen は無効化 |
+| ワークフロー | `build-user-config.yml@v0.3.0` | `@main` 系 |
+
+### 自分の独自変更（分岐点からの差分、全 8 ファイル）
+
+移植対象はほぼ `config/` 配下に限られるため、マージではなく「新ベースに載せ直す」方が楽。
+
+- `config/cornix.keymap` … 本体（レイヤー、HRM、lt、combo、マウス、ノブ、conditional layers 等）
+- `config/keycode_japanese.h` … 日本語キーコード定義（新規ファイル）
+- `config/cornix.conf` … 空ファイル（必要なら設定を追記）
+- `build.yaml` … 左手に Studio 用 snippet / `CONFIG_ZMK_STUDIO=y` を追加
+- `config/west.yml` … ビルドエラー回避のためモジュールを SHA 固定
+- `.github/workflows/build.yml` … `@v0.3.0` 固定
+- `boards/arm/cornix/cornix.conf` … 末尾改行のみ（移植不要）
+- `.vscode/settings.json` … エディタ設定（任意）
+
+### 過去の試行ブランチ（参考）
+
+- `origin/feature/20260503_build_latest_try` … main 参照でのビルド確認を試みたもの
+- `origin/feature/20260429_v2.7.1_try`
+
+移植時のハマりどころの参考になるので、着手前に差分を見ておく。
+
+## 基本方針
+
+1. **現行環境は凍結して残す**: 現在の `main` / 作業ブランチにタグを打ち、現行ファームウェア（.uf2）も保存しておく。以降、現行ブランチには手を入れない。
+2. **upstream/main から新ブランチを切る**: 自分の履歴に upstream をマージするのではなく、upstream の最新を土台にする（ボードディレクトリ移動などで衝突が多いため）。
+3. **自分の設定ファイルだけを持ってくる**: 上記の独自変更を新ブランチにコピー・手直しする。
+4. **ローカル作業は別ディレクトリで行う**: `git worktree` で別フォルダに展開し、今の作業フォルダはそのまま残す。
+5. **CI でビルドが通り、実機で動作確認できてから `main` を切り替える**。
+
+## 手順（ざっくり）
+
+### Step 0. 退避
+
+- 現在の状態にタグを付けて push（例: `legacy/zmk-v0.3.0`）。
+- 現行の GitHub Actions 成果物（.uf2 一式）をダウンロードして手元に保存。→ 何かあればこれを焼き戻せばよい。
+
+### Step 1. 新ブランチ作成
+
+- `git fetch upstream`
+- `upstream/main` から新ブランチ（例: `migrate/zephyr41`）を作成。
+- `git worktree add ../zmk-keyboard-cornix-new migrate/zephyr41` などで別フォルダに展開。
+
+### Step 2. 設定の移植
+
+- `config/cornix.keymap` と `config/keycode_japanese.h` をコピー。
+- 新 ZMK（main）との非互換を確認・修正する。主な確認ポイント:
+  - マウス系（`&mmv` / `&msc`、`pointing.h`、`zmk,input-listener`、速度・加速度の `#define`）
+  - hold-tap / combo / sensor-rotate / conditional-layers のプロパティ名変更の有無
+  - `zmk-helpers` のマクロ（`helper.h`）が新しい版で変わっていないか
+  - `includes/cornix54.h`（キー位置定義）が upstream 側と一致しているか
+- `config/cornix.conf` に必要な設定があれば追記（マウス・combo 上限など）。
+
+### Step 3. ビルド設定の調整
+
+- `build.yaml` は upstream 版をベースにし、必要なら左手の Studio 設定を再適用（upstream で既に Studio / DYA Studio が有効化されているので、不要になっている可能性あり）。
+- `config/west.yml` は upstream 版をベースにする。ビルドが通ったら、再現性のため **zmk や各モジュールを commit SHA で固定**しておく（前回 main 追従で壊れた経験があるため）。
+- `.github/workflows/build.yml` は upstream 版に従う。トリガーが `config/` `boards/` の変更のみなので、手動実行（workflow_dispatch）でビルドする。
+
+### Step 4. CI ビルド
+
+- 新ブランチを origin に push し、GitHub Actions でビルド。
+- エラーが出たら Step 2〜3 に戻って修正。
+
+### Step 5. 実機確認
+
+- Zephyr 4.1 化で設定領域の互換性が変わるため、**最初に `settings_reset` を焼いてから**左右（＋ドングル使用時はドングル）を書き込む。
+- 確認チェックリスト:
+  - [ ] 全レイヤーの切り替え（default layer 切替含む）
+  - [ ] HRM（G/H の Ctrl+Shift 含む）、親指 layer-tap
+  - [ ] combo（マウスボタン、MENU など）
+  - [ ] マウス移動・スクロール速度、ノブでのホイール
+  - [ ] 日本語キーコード
+  - [ ] BT ペアリング・左右の接続
+  - [ ] ZMK Studio（または DYA Studio）からの接続
+- 問題があれば Step 0 で保存した .uf2 に焼き戻して元の状態で使い続けられる。
+
+### Step 6. 切り替え
+
+- 問題なければ `main` を新ブランチの内容に置き換える（新ブランチを `main` にマージ or `main` を付け替え）。
+- 旧環境はタグ `legacy/zmk-v0.3.0` から いつでも復元可能。
+
+## 今後の追従を楽にするために
+
+- 独自変更は極力 `config/` 配下に閉じ込め、`boards/` など upstream 管理のファイルはいじらない。
+- `west.yml` のバージョン固定は「ビルドが通った SHA」を記録して上げていく運用にする。
+- 次回以降は `upstream/main` を新ブランチにマージ → ビルド確認 → 実機確認、の流れで小刻みに追従する。
