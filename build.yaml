@@ -29,6 +29,7 @@ include:
   - board: cornix_left//zmk
     # shield: cornix_indicator
     artifact-name: cornix_left_default_nosd
+    snippet: studio-rpc-usb-uart  # ZMK Studio を USB 接続でも使う（BLE のみなら不要）
 
   - board: cornix_ph_left//zmk
     # shield: cornix_indicator
