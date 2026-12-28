@@ -116,6 +116,13 @@
     - 自分のドキュメントは `notes/` に置く。
     - Step 6 で main を切り替えたら、GitHub の Actions 画面で「Deploy GitHub Pages」ワークフローを無効化する（ファイルは消さない）。
 
+- 2026-12-29 Step 2 完了（ビルド未確認）
+  - `config/cornix.keymap` と `config/keycode_japanese.h` を旧環境からコピー。upstream 側の `config/` は分岐後 `west.yml` 以外変わっていないため、そのまま上書きで問題なし（`includes/cornix54.h` も同一）。
+  - 変更点: hold-tap の `label` プロパティ（非推奨、動作に影響なし）を 7 か所削除。
+  - keymap が依存する Kconfig（`ZMK_POINTING`、`EC11`、`ZMK_STUDIO`）は新ボードの左手 defconfig に設定済み。
+  - `config/cornix.conf` は旧環境でも空なので移植しない。
+  - 既存の気になる点（今回は未修正）: combo の key-positions に重複がある（`<1 2>`: cb_qw/cb_sftz、`<4 5>`: cb_rt/cb_cv/cb_vb、右手 `<6 7>`〜`<10 11>`: マウス系 combo と `&none` の combo）。下段用の combo が上段の位置を指している。
+
 ## 今後の追従を楽にするために
 
 - 独自変更は極力 `config/` 配下に閉じ込め、`boards/` など upstream 管理のファイルはいじらない。
