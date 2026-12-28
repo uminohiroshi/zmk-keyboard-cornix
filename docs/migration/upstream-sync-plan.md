@@ -100,6 +100,18 @@
 - 問題なければ `main` を新ブランチの内容に置き換える（新ブランチを `main` にマージ or `main` を付け替え）。
 - 旧環境はタグ `legacy/zmk-v0.3.0` から いつでも復元可能。
 
+## 進捗メモ
+
+- 2026-12-29 Step 0 完了
+  - タグ `legacy/zmk-v0.3.0`（= `3caa978`, `feature/20260429_keymap` 最新）を作成し origin に push。
+  - タグ push で CI が起動しビルド成功（run 52401022796）。成果物 `firmware` を手元に保存済み。
+  - 注意: `build.yml` の `paths` フィルタはタグ push には効かないため、タグを push するとビルドが走る。
+- 2026-12-29 Step 1 完了
+  - `upstream/main`（`b2d5712`）からブランチ `migrate/zephyr41` を作成。
+  - worktree: `../zmk-keyboard-cornix-new`（元フォルダは `feature/20260429_keymap` のまま）。
+  - 誤って upstream に push しないよう、追跡ブランチ設定は解除済み。初回 push は `git push -u origin migrate/zephyr41`。
+  - 注意: upstream の `pages.yml` は main への `docs/**` 変更で GitHub Pages をデプロイする。Step 6 で main を切り替える前に、Pages を使うかどうか決めておく。
+
 ## 今後の追従を楽にするために
 
 - 独自変更は極力 `config/` 配下に閉じ込め、`boards/` など upstream 管理のファイルはいじらない。
