@@ -110,7 +110,11 @@
   - `upstream/main`（`b2d5712`）からブランチ `migrate/zephyr41` を作成。
   - worktree: `../zmk-keyboard-cornix-new`（元フォルダは `feature/20260429_keymap` のまま）。
   - 誤って upstream に push しないよう、追跡ブランチ設定は解除済み。初回 push は `git push -u origin migrate/zephyr41`。
-  - 注意: upstream の `pages.yml` は main への `docs/**` 変更で GitHub Pages をデプロイする。Step 6 で main を切り替える前に、Pages を使うかどうか決めておく。
+  - 注意: upstream の `pages.yml` は main への `docs/**` 変更で GitHub Pages をデプロイする。
+  - 決定: GitHub Pages は使わない。
+    - upstream の `docs/`（Pages サイト）は名前を変えずに残す（今後 upstream を取り込むときに衝突させないため）。
+    - 自分のドキュメントは `notes/` に置く。
+    - Step 6 で main を切り替えたら、GitHub の Actions 画面で「Deploy GitHub Pages」ワークフローを無効化する（ファイルは消さない）。
 
 ## 今後の追従を楽にするために
 
