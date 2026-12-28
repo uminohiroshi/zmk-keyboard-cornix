@@ -15,13 +15,13 @@ manifest:
   projects:
     - name: zmk
       remote: zmkfirmware
-      revision: main
+      revision: 603bc3c75759ae59ead26d7e772f91157833a2e8 # main (2026-12-29 build OK)
       clone-depth: 1
       import:
         file: app/west.yml
     - name: zmk-helpers
       remote: urob
-      revision: main
+      revision: 27cb9354c0076cf101ba0f6a381bfb58a42071c8 # main (2026-12-29 build OK)
       clone-depth: 1
     #- name: zmk-rgbled-widget
     #  remote: hitsmaxft
@@ -29,24 +29,24 @@ manifest:
     #  clone-depth: 1
     - name: zmk-dongle-display
       remote: englmaxi
-      revision: main
+      revision: 2bb333f87136d33e94a49d86236ed9ec254a8060 # main (2026-12-29 build OK)
       clone-depth: 1
     # DYA Studio extensions. ZMK Studio remains enabled as the shared RPC transport.
     - name: zmk-module-ble-management
       remote: cormoran
-      revision: main
+      revision: 57738cc4fc6ba80e82a7ac57741a0339cb186cd4 # main (2026-12-29 build OK)
       clone-depth: 1
     - name: zmk-module-battery-history
       remote: cormoran
-      revision: main
+      revision: 307755dd2ad4d320e14de162e8e5ef018f29d929 # main (2026-12-29 build OK)
       clone-depth: 1
     - name: zmk-module-settings-rpc
       remote: cormoran
-      revision: main
+      revision: 78f86df9e6c5edaf57bef3ccbd7f360cfdf49291 # main (2026-12-29 build OK)
       clone-depth: 1
     - name: zmk-module-runtime-input-processor
       remote: cormoran
-      revision: main
+      revision: 5a4bccc5bd80b4f1270a985ade5d468701eb2058 # main (2026-12-29 build OK)
       clone-depth: 1
     #- name: zmk-dongle-screen
     #  remote: janpfischer

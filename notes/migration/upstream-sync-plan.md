@@ -123,6 +123,15 @@
   - `config/cornix.conf` は旧環境でも空なので移植しない。
   - 既存の気になる点（今回は未修正）: combo の key-positions に重複がある（`<1 2>`: cb_qw/cb_sftz、`<4 5>`: cb_rt/cb_cv/cb_vb、右手 `<6 7>`〜`<10 11>`: マウス系 combo と `&none` の combo）。下段用の combo が上段の位置を指している。
 
+- 2026-12-29 Step 3 完了
+  - `build.yaml`: upstream 版に、左手の `snippet: studio-rpc-usb-uart` のみ追加（`CONFIG_ZMK_STUDIO=y` は新ボードの defconfig で有効済みのため不要）。
+  - 新ブランチの初回 push では paths フィルタのためビルドが自動起動しなかった。手動実行（workflow_dispatch）で対応。
+- 2026-12-29 Step 4 完了
+  - run 52403536501（`095b02a`、main 参照）で全 7 ターゲットのビルド成功。
+  - ビルド成功時点の SHA で `west.yml` の zmk / 各モジュールと、`build.yml` の `build-user-config.yml` を固定。
+    - zmk: `603bc3c`（2026-12-06）
+    - 更新するときは SHA を書き換えてビルド確認する。
+
 ## 今後の追従を楽にするために
 
 - 独自変更は極力 `config/` 配下に閉じ込め、`boards/` など upstream 管理のファイルはいじらない。
