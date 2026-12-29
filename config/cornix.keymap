@@ -287,16 +287,18 @@
         };
 
         /* Left Bottom Row */
+        // 未割り当て(&none)の予約枠。有効にすると同時押しでキーが消えるため無効化。使うときは #if 0 を外して bindings を設定する。
+#if 0
         cb_sftz {
             bindings = <&none>;
-            key-positions = <1 2>;
+            key-positions = <24 25>;
             timeout-ms = <COMBO_TIMEOUT>;
             require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
         };
 
         cb_zx {
             bindings = <&none>;
-            key-positions = <3 2>;
+            key-positions = <25 26>;
             timeout-ms = <COMBO_TIMEOUT>;
             require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
             //layers = <0>;
@@ -304,7 +306,7 @@
 
         cb_xc {
             bindings = <&none>;
-            key-positions = <3 4>;
+            key-positions = <26 27>;
             timeout-ms = <COMBO_TIMEOUT>;
             require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
             //layers = <0>;
@@ -312,7 +314,7 @@
 
         cb_cv {
             bindings = <&none>;
-            key-positions = <4 5>;
+            key-positions = <27 28>;
             timeout-ms = <COMBO_TIMEOUT>;
             require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
             //layers = <0>;
@@ -320,11 +322,12 @@
 
         cb_vb {
             bindings = <&none>;
-            key-positions = <4 5>;
+            key-positions = <28 29>;
             timeout-ms = <COMBO_TIMEOUT>;
             require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
             //layers = <0>;
         };
+#endif
 
         /* Right Top Row */
         cb_yu {
@@ -363,40 +366,43 @@
         };
 
         /* Right Bottom Row */
+        // 未割り当て(&none)の予約枠。有効にすると同時押しでキーが消えるため無効化。使うときは #if 0 を外して bindings を設定する。
+#if 0
         cb_nm {
             bindings = <&none>;
-            key-positions = <6 7>;
+            key-positions = <32 33>;
             timeout-ms = <COMBO_TIMEOUT>;
             require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
         };
 
         cb_mcomma {
             bindings = <&none>;
-            key-positions = <7 8>;
+            key-positions = <33 34>;
             timeout-ms = <COMBO_TIMEOUT>;
             require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
         };
 
         cb_commaperiod {
             bindings = <&none>;
-            key-positions = <8 9>;
+            key-positions = <34 35>;
             timeout-ms = <COMBO_TIMEOUT>;
             require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
         };
 
         cb_priodslash {
             bindings = <&none>;
-            key-positions = <9 10>;
+            key-positions = <35 36>;
             timeout-ms = <COMBO_TIMEOUT>;
             require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
         };
 
         cb_slashbackslash {
             bindings = <&none>;
-            key-positions = <10 11>;
+            key-positions = <36 37>;
             timeout-ms = <COMBO_TIMEOUT>;
             require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
         };
+#endif
     };
 
     keymap {
