@@ -148,7 +148,13 @@
   - 旧 `main`（`87c51b3`、build.yml を v0.3.0 固定にしただけ）は `-s ours` で統合し、`main` を `d9b7253` に fast-forward。`migrate/zephyr41` はローカル・origin とも削除。
   - worktree `../zmk-keyboard-cornix-new` は `main` を、元フォルダは `feature/20260429_keymap` を checkout している。
   - main への push で「Deploy GitHub Pages」が起動し、Configure Pages で失敗（Pages 未有効のため公開はされない）。このワークフローは Actions 画面で無効化済み（`actions/workflows/pages.yml` のページ → 検索欄右の「…」→ Disable workflow）。
-  - 残り: Step 5 の動作確認チェックリスト、LED（`cornix_indicator`）を有効にするかの判断。
+  - 残り: Step 5 の動作確認チェックリスト。
+- 2026-12-29 LED インジケータ有効化（`feature/20261229_led` → main）
+  - `west.yml` で `zmk-rgbled-widget`（hitsmaxft、`a2b2933`）を有効化、`build.yaml` の左右に `shield: cornix_indicator` を追加。
+  - ビルド・実機とも OK（起動時に電池残量の緑、右手は左手と接続で青→消灯）。
+  - 書き込みは reset 不要（同じ世代での機能追加なので、左右に通常の firmware を書くだけ）。reset は ZMK の世代をまたぐときや接続トラブル時のみ。
+  - 表示の意味: LED0=電池（緑>80%/黄/赤点滅<20%、充電中は緑の明滅）、LED1=接続（左: BT プロファイル色、右: 青=左手と接続、赤点滅=切断）。Caps Lock で水色。
+  - 調整したい場合は `config/cornix.conf` に `CONFIG_RGBLED_WIDGET_*` を書く（例: USB 接続を水色で示す `CONFIG_RGBLED_WIDGET_CONN_SHOW_USB=y`）。
 
 ## 今後の追従を楽にするために
 
