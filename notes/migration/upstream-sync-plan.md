@@ -86,13 +86,13 @@
 
 - Zephyr 4.1 化で設定領域の互換性が変わるため、**最初に `settings_reset` を焼いてから**左右（＋ドングル使用時はドングル）を書き込む。
 - 確認チェックリスト:
-  - [ ] 全レイヤーの切り替え（default layer 切替含む）
-  - [ ] HRM（G/H の Ctrl+Shift 含む）、親指 layer-tap
-  - [ ] combo（マウスボタン、MENU など）
-  - [ ] マウス移動・スクロール速度、ノブでのホイール
-  - [ ] 日本語キーコード
-  - [ ] BT ペアリング・左右の接続
-  - [ ] ZMK Studio（または DYA Studio）からの接続
+  - [x] 全レイヤーの切り替え（default layer 切替含む）
+  - [x] HRM（G/H の Ctrl+Shift 含む）、親指 layer-tap
+  - [x] combo（マウスボタン、MENU など）
+  - [x] マウス移動・スクロール速度、ノブでのホイール
+  - [x] 日本語キーコード
+  - [x] BT ペアリング・左右の接続
+  - [x] ZMK Studio（または DYA Studio）からの接続
 - 問題があれば Step 0 で保存した .uf2 に焼き戻して元の状態で使い続けられる。
 
 ### Step 6. 切り替え
@@ -121,7 +121,7 @@
   - 変更点: hold-tap の `label` プロパティ（非推奨、動作に影響なし）を 7 か所削除。
   - keymap が依存する Kconfig（`ZMK_POINTING`、`EC11`、`ZMK_STUDIO`）は新ボードの左手 defconfig に設定済み。
   - `config/cornix.conf` は旧環境でも空なので移植しない。
-  - 既存の気になる点（今回は未修正）: combo の key-positions に重複がある（`<1 2>`: cb_qw/cb_sftz、`<4 5>`: cb_rt/cb_cv/cb_vb、右手 `<6 7>`〜`<10 11>`: マウス系 combo と `&none` の combo）。下段用の combo が上段の位置を指している。
+  - 既存の気になる点（今回は未修正）: combo の key-positions に重複がある（`<1 2>`: cb_qw/cb_sftz、`<4 5>`: cb_rt/cb_cv/cb_vb、右手 `<6 7>`〜`<10 11>`: マウス系 combo と `&none` の combo）。下段用の combo が上段の位置を指している。→ 2026-12-29 修正済み（下段 combo を 24〜29 / 32〜37 に直し、`&none` の予約枠は `#if 0` で無効化。`feature/20261229_combo` → main。実機で上段 combo 全種の動作を確認）。
 
 - 2026-12-29 Step 3 完了
   - `build.yaml`: upstream 版に、左手の `snippet: studio-rpc-usb-uart` のみ追加（`CONFIG_ZMK_STUDIO=y` は新ボードの defconfig で有効済みのため不要）。
