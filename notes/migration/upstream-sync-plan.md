@@ -143,6 +143,13 @@
     4. 左手を USB で PC に接続する（BT で使う場合は、PC 側で Cornix を削除してペアリングし直す）
   - `reset_nicenano_nosd.uf2` はドングル（nice!nano）用。Cornix 本体には使わない。
 
+- 2026-12-29 Step 6 完了（ブランチ運用: 案A）
+  - `main` を自分の設定の本線にする。試すときは `feature/日付_内容` を切って `main` に戻す。upstream の取り込みは `upstream/main` から直接マージする。
+  - 旧 `main`（`87c51b3`、build.yml を v0.3.0 固定にしただけ）は `-s ours` で統合し、`main` を `d9b7253` に fast-forward。`migrate/zephyr41` はローカル・origin とも削除。
+  - worktree `../zmk-keyboard-cornix-new` は `main` を、元フォルダは `feature/20260429_keymap` を checkout している。
+  - main への push で「Deploy GitHub Pages」が起動し、Configure Pages で失敗（Pages 未有効のため公開はされない）。Actions 画面でこのワークフローを無効化する。
+  - 残り: Step 5 の動作確認チェックリスト、LED（`cornix_indicator`）を有効にするかの判断。
+
 ## 今後の追従を楽にするために
 
 - 独自変更は極力 `config/` 配下に閉じ込め、`boards/` など upstream 管理のファイルはいじらない。
