@@ -23,10 +23,10 @@ manifest:
       remote: urob
       revision: 27cb9354c0076cf101ba0f6a381bfb58a42071c8 # main (2026-12-29 build OK)
       clone-depth: 1
-    #- name: zmk-rgbled-widget
-    #  remote: hitsmaxft
-    #  revision: main
-    #  clone-depth: 1
+    - name: zmk-rgbled-widget
+      remote: hitsmaxft
+      revision: a2b29334b8598d7351c1f4429c5c083b2c0a3bc5 # main (2026-08-19)
+      clone-depth: 1
     - name: zmk-dongle-display
       remote: englmaxi
       revision: 2bb333f87136d33e94a49d86236ed9ec254a8060 # main (2026-12-29 build OK)
