@@ -147,6 +147,7 @@
   - `main` を自分の設定の本線にする。試すときは `feature/日付_内容` を切って `main` に戻す。upstream の取り込みは `upstream/main` から直接マージする。
   - 旧 `main`（`87c51b3`、build.yml を v0.3.0 固定にしただけ）は `-s ours` で統合し、`main` を `d9b7253` に fast-forward。`migrate/zephyr41` はローカル・origin とも削除。
   - worktree `../zmk-keyboard-cornix-new` は `main` を、元フォルダは `feature/20260429_keymap` を checkout している。
+  - （後日）作業完了後に worktree `../zmk-keyboard-cornix-new` を削除し、元フォルダ `zmk-keyboard-cornix` を `main` に切り替えた。以後はこのフォルダ 1 つで作業する。
   - main への push で「Deploy GitHub Pages」が起動し、Configure Pages で失敗（Pages 未有効のため公開はされない）。このワークフローは Actions 画面で無効化済み（`actions/workflows/pages.yml` のページ → 検索欄右の「…」→ Disable workflow）。
   - 残り: Step 5 の動作確認チェックリスト。
 - 2026-12-29 LED インジケータ有効化（`feature/20261229_led` → main）
