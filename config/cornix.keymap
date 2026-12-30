@@ -24,18 +24,20 @@
 #define L_BASE      0
 #define L_BASE2     1   // BASE without HRM
 #define L_LOWER     2
-#define L_RAISE     3
-#define L_ADJUST    4
-#define L_NAVI      5
-#define L_NAVI2     6
-#define L_DEBUG     7
+#define L_LOWER2    3
+#define L_RAISE     4
+#define L_RAISE2    5
+#define L_ADJUST    6
+#define L_NAVI      7
+#define L_NAVI2     8
+#define L_DEBUG     9
 
 // https://github.com/urob/zmk-config/tree/main#timeless-homerow-mods
 
 #define KEYS_L LT0 LT1 LT2 LT3 LT4 LT5 LM0 LM1 LM2 LM3 LM4 LM5 LB0 LB1 LB2 LB3 LB4 LB5  // left hand
 #define KEYS_R RT0 RT1 RT2 RT3 RT4 RT5 RM0 RM1 RM2 RM3 RM4 RM5 RB0 RB1 RB2 RB3 RB4 RB5  // right hand
-#define THUMBS LH1 LH0 RH0 RH1
-#define KEYS_T LH1 LH0 RH0 RH1
+#define THUMBS LH2 LH1 LH0 RH0 RH1 RH2
+#define KEYS_T LH2 LH1 LH0 RH0 RH1 RH2
 
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
@@ -191,6 +193,17 @@
             quick-tap-ms = <200>;
         };
 
+        // ADJUST用 layer tap（誤爆防止のため、時間経過でのみhold）
+        lt_adjust: lt_adjust {
+            compatible = "zmk,behavior-hold-tap";
+            bindings = <&mo>, <&kp>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <300>;
+            quick-tap-ms = <200>;       // タップ直後の長押しでキーリピート
+            flavor = "tap-preferred";
+        };
+
 		/* wheel scroll定義(nob操作用) */
         msc2: mouse_scroll_enc {
             compatible = "zmk,behavior-input-two-axis";
@@ -225,6 +238,7 @@
 
     };
 
+#if 0
     conditional_layers {
         compatible = "zmk,conditional-layers";
 
@@ -233,6 +247,7 @@
             then-layer = <L_ADJUST>;   // こうすると、ADJUSTlayerには MO()やLT()で入れなくなる。
         };
     };
+#endif
 
     msc2_input_listener: msc2_input_listener {
         compatible = "zmk,input-listener";
@@ -419,10 +434,10 @@
             //               | GUI | ALT  | CTRL | LOWER|  ENTER |  | SPACE | RAISE| CTRL  | ALT   | GUI  |
 
             bindings = <
-&kp TAB     &kp Q         &kp W         &kp E                       &kp R                    &kp T                                           &kp Y                   &kp U                   &kp I                   &kp O          &kp P             &kp LEFT_BRACKET
-&kp LCTRL   &hm_l LWIN A  &hm_l LALT S  &hm_l LCTRL D               &hm_shift_l LSHFT F      &hm_l LS(LCTRL) G                               &hm_r RS(RCTRL) H       &hm_shift_r RSHFT J     &hm_r RCTRL K           &hm_r RALT L   &hm_r RMETA SEMI  &mt_little RCTRL SQT
-&kp LSHIFT  &hm_l LWIN Z  &hm_l LALT X  &hm_l LCTRL C               &hm_shift_l LSHFT V      &hm_l LS(LCTRL) B     &kp C_MUTE    &kp K_APP   &hm_r RS(RCTRL) N       &hm_shift_r RSHFT M     &hm_r RCTRL COMMA       &hm_r RALT DOT &hm_r RMETA FSLH  &mt_little RSHFT INT1
-&kp LCTRL   &kp LEFT_ALT  &kp LWIN      &lt_thumb L_RAISE BACKSPACE &lt_thumb L_LOWER SPACE  &lt_thumb L_NAVI F13                            &lt_thumb L_NAVI2 F14   &lt_thumb L_LOWER SPACE &lt_thumb L_RAISE ENTER &kp RMETA      &kp RIGHT_ALT     &kp RCTRL
+&lt_adjust L_ADJUST TAB &kp Q         &kp W         &kp E                       &kp R                    &kp T                                           &kp Y                    &kp U                    &kp I                 &kp O          &kp P             &lt_adjust L_ADJUST LEFT_BRACKET
+&kp LCTRL               &hm_l LWIN A  &hm_l LALT S  &hm_l LCTRL D               &hm_shift_l LSHFT F      &hm_l LS(LCTRL) G                               &hm_r RS(RCTRL) H        &hm_shift_r RSHFT J      &hm_r RCTRL K         &hm_r RALT L   &hm_r RMETA SEMI  &mt_little RCTRL SQT
+&kp LSHIFT              &hm_l LWIN Z  &hm_l LALT X  &hm_l LCTRL C               &hm_shift_l LSHFT V      &hm_l LS(LCTRL) B     &kp C_MUTE    &kp K_APP   &hm_r RS(RCTRL) N        &hm_shift_r RSHFT M      &hm_r RCTRL COMMA     &hm_r RALT DOT &hm_r RMETA FSLH  &mt_little RSHFT INT1
+&kp LCTRL               &kp LEFT_ALT  &kp LWIN      &lt_thumb L_RAISE BACKSPACE &lt_thumb L_LOWER SPACE  &lt_thumb L_NAVI F13                            &lt_thumb L_RAISE2 ENTER &lt_thumb L_LOWER2 SPACE &lt_thumb L_NAVI2 F14 &kp RMETA      &kp RIGHT_ALT     &kp RCTRL
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &msc_nob_ud>;
@@ -440,7 +455,28 @@
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &msc_nob_ud>;
         };
 
-        lower_layer {
+        Lower_layer {
+            display-name = "Lower";
+
+            // TODO: Some binds are waiting for shifted keycode support.
+            // -------------------------------
+            // |       |  F1 |  F2 |  F3  |  F4  |  F5  |                   |  F6  |  F7   |  F8   |  F9  |  F10  |  F11  |
+            // |   `   |  1  |  2  |  3   |  4   |  5   |                   |  6   |  7    |  8    |  9   |   0   |  F12  |
+            // |       |  !  |  @  |  #   |  $   |  %   |                   |  ^   |  &    |  *    |  (   |   )   |   |   |
+            // |       |  =  |  -  |  +   |  {   |  }   |        |  |       |  [   |  ]    |  ;    |  :   |   \   |       |
+            //               |     |      |      |      |        |  |       |      |       |       |      |
+
+            bindings = <
+&kp LS(INT_YEN)  &kp LS(N2)       &kp HOME  &kp UP_ARROW  &kp END      &kp PAGE_UP                    &kp RIGHT_BRACKET  &kp LS(N8)  &kp LS(N9)             &kp BACKSLASH     &kp MINUS   &kp LS(MINUS)
+&trans           &kp GRAVE        &kp LEFT  &kp DOWN      &kp RIGHT    &kp PAGE_DOWN                  &kp BACKSPACE      &kp ESCAPE  &kp DELETE             &kp INT4          &kp INT5    &mt RCTRL LS(N7)
+&trans           &kp EXCLAMATION  &kp HASH  &kp DOLLAR    &kp PERCENT  &kp LS(EQUAL)  &trans  &trans  &kp LS(INT1)       &kp ENTER   &kp RS(RIGHT_BRACKET)  &kp RS(BACKSLASH) &kp LS(N6)  &mt RSHFT EQUAL
+&trans           &trans           &trans    &trans        &trans       &trans                         &trans             &trans      &trans                 &trans            &trans      &trans
+            >;
+
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &msc_nob_ud>;
+        };
+
+        Lower2_layer {
             display-name = "Lower";
 
             // TODO: Some binds are waiting for shifted keycode support.
@@ -462,6 +498,26 @@
         };
 
         Raise_layer {
+            display-name = "Raise";
+
+            // ------------------------------------------------------------------------------------------------------------
+            // | BTCLR | BT1  | BT2  |  BT3  |  BT4  |  BT5 |                |      |      |       |      |       |       |
+            // |       | INS  | PSCR | GUI   |       |      |                | PGUP |      |   ^   |      |       |       |
+            // |       | ALT  | CTRL | SHIFT |       | CAPS |                | PGDN |   <- |   v   |  ->  |  DEL  | BKSPC |
+            // |       | UNDO | CUT  | COPY  | PASTE |      |      |  |      |      |      |       |      |       |       |
+            //                |      |       |       |      |      |  |      |      |      |       |      |
+
+            bindings = <
+&kp F12     &kp F1   &kp F2   &kp F3   &kp F4     &kp F5                           &kp F6               &kp F7   &kp F8   &kp F9   &kp F10  &kp F11
+&trans      &kp N1   &kp N2   &kp N3   &kp N4     &kp N5                           &kp N6               &kp N7   &kp N8   &kp N9   &kp N0   &kp RCTRL
+&trans      &trans   &none    &none    &kp K_APP  &kp PRINTSCREEN  &trans  &trans  &kp LA(PRINTSCREEN)  &none    &none    &none    &none    &kp RSHIFT
+&trans      &trans   &trans   &trans   &trans     &trans                           &trans               &trans   &trans   &trans   &trans   &trans
+            >;
+
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &msc_nob_lr>;
+        };
+
+        Raise2_layer {
             display-name = "Raise";
 
             // ------------------------------------------------------------------------------------------------------------
