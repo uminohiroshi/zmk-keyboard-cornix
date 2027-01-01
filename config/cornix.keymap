@@ -279,14 +279,14 @@
 
 #endif
         cb_qw {
-            bindings = <&mkp MB2>;
+            bindings = <&mkp MCLK>;
             key-positions = <1 2>;
             timeout-ms = <COMBO_TIMEOUT>;
             require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
         };
 
         cb_we {
-            bindings = <&mkp MB3>;
+            bindings = <&mkp RCLK>;
             key-positions = <2 3>;
             timeout-ms = <COMBO_TIMEOUT>;
             require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
@@ -294,7 +294,7 @@
         };
 
         cb_er {
-            bindings = <&mkp MB1>;
+            bindings = <&mkp LCLK>;
             key-positions = <3 4>;
             timeout-ms = <COMBO_TIMEOUT>;
             require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
@@ -395,7 +395,7 @@
 
         /* Right Top Row */
         cb_yu {
-            bindings = <&mkp MB1>;
+            bindings = <&mkp LCLK>;
             key-positions = <6 7>;
             timeout-ms = <COMBO_TIMEOUT>;
             require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
@@ -416,14 +416,14 @@
         };
 
         cb_op {
-            bindings = <&mkp MB3>;
+            bindings = <&mkp RCLK>;
             key-positions = <9 10>;
             timeout-ms = <COMBO_TIMEOUT>;
             require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
         };
 
         cb_pat {
-            bindings = <&mkp MB2>;
+            bindings = <&mkp MCLK>;
             key-positions = <10 11>;
             timeout-ms = <COMBO_TIMEOUT>;
             require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
@@ -432,21 +432,21 @@
         /* Right Home Row */
         // 未割り当て(&none)の予約枠。有効にすると同時押しでキーが消えるため無効化。使うときは #if 0 を外して bindings を設定する。
         cb_hj {
-            bindings = <&mkp MB2>;
+            bindings = <&mkp MCLK>;
             key-positions = <18 19>;
             timeout-ms = <COMBO_TIMEOUT>;
             require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
         };
 
         cb_jk {
-            bindings = <&mkp MB1>;
+            bindings = <&mkp LCLK>;
             key-positions = <19 20>;
             timeout-ms = <COMBO_TIMEOUT>;
             require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
         };
 
         cb_kl {
-            bindings = <&mkp MB3>;
+            bindings = <&mkp RCLK>;
             key-positions = <20 21>;
             timeout-ms = <COMBO_TIMEOUT>;
             require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
@@ -656,13 +656,13 @@
 
             // 空欄: &trans / --: &none
             // --------------------------------------------------------------------------------------------------------------------
-            // | BTCLR |  MB3  |  MB2  |   UP  |  MB1  | WH_UP |                  | WH_UP |  MB1  |   UP  |  MB2  |  MB3  |   --  |
+            // | BTCLR | MCLK  | RCLK  |   UP  | LCLK  | WH_UP |                  | WH_UP | LCLK  |   UP  | RCLK  | MCLK  |   --  |
             // |  BT2  |   --  |  LEFT |  DOWN | RIGHT | WH_DN |                  | WH_DN |  LEFT |  DOWN | RIGHT |   --  |   --  |
             // |  BT1  |   --  |   --  |   --  |  WH_R |  WH_L |       |  |       |  WH_L |  WH_R |   --  |   --  |   --  |   --  |
             // |  BT0  |   --  |   --  |   --  |   --  | DEBUG |                  |   --  |   --  |   --  |   --  |   --  |   --  |
 
             bindings = <
-&bt BT_CLR   &mkp MB3  &mkp MB2        &mmv MOVE_UP    &mkp MB1         &msc SCRL_UP                     &msc SCRL_UP    &mkp MB1        &mmv MOVE_UP    &mkp MB2        &mkp MB3 &none
+&bt BT_CLR   &mkp MCLK &mkp RCLK        &mmv MOVE_UP    &mkp LCLK        &msc SCRL_UP                     &msc SCRL_UP    &mkp LCLK       &mmv MOVE_UP    &mkp RCLK       &mkp MCLK &none
 &bt BT_SEL 2 &none     &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &msc SCRL_DOWN                   &msc SCRL_DOWN  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT &none    &none
 &bt BT_SEL 1 &none     &none           &none           &msc SCRL_RIGHT  &msc SCRL_LEFT   &trans  &trans  &msc SCRL_LEFT  &msc SCRL_RIGHT &none           &none           &none    &none
 &bt BT_SEL 0 &none     &none           &none           &none            &mo L_DEBUG                      &none           &none           &none           &none           &none    &none
@@ -674,13 +674,13 @@
 
             // 空欄: &trans / --: &none
             // --------------------------------------------------------------------------------------------------------------------
-            // | BTCLR |  MB3  |  MB2  |   UP  |  MB1  | WH_UP |                  | WH_UP |  MB1  |   UP  |  MB2  |  MB3  |   --  |
+            // | BTCLR | MCLK  | RCLK  |   UP  | LCLK  | WH_UP |                  | WH_UP | LCLK  |   UP  | RCLK  | MCLK  |   --  |
             // |  BT2  |   --  |  LEFT |  DOWN | RIGHT | WH_DN |                  | WH_DN |  LEFT |  DOWN | RIGHT |   --  |   --  |
             // |  BT1  |   --  |   --  |   --  |  WH_R |  WH_L |       |  |       |  WH_L |  WH_R |   --  |   --  |   --  |   --  |
             // |  BT0  |   --  |   --  |   --  |   --  | DEBUG |                  |   --  |   --  |   --  |   --  |   --  |   --  |
 
             bindings = <
-&bt BT_CLR   &mkp MB3  &mkp MB2        &mmv MOVE_UP    &mkp MB1         &msc SCRL_UP                     &msc SCRL_UP    &mkp MB1        &mmv MOVE_UP    &mkp MB2        &mkp MB3 &none
+&bt BT_CLR   &mkp MCLK &mkp RCLK        &mmv MOVE_UP    &mkp LCLK        &msc SCRL_UP                     &msc SCRL_UP    &mkp LCLK       &mmv MOVE_UP    &mkp RCLK       &mkp MCLK &none
 &bt BT_SEL 2 &none     &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &msc SCRL_DOWN                   &msc SCRL_DOWN  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT &none    &none
 &bt BT_SEL 1 &none     &none           &none           &msc SCRL_RIGHT  &msc SCRL_LEFT   &trans  &trans  &msc SCRL_LEFT  &msc SCRL_RIGHT &none           &none           &none    &none
 &bt BT_SEL 0 &none     &none           &none           &none            &mo L_DEBUG                      &none           &none           &none           &none           &none    &none
