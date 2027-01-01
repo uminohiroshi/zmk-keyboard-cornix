@@ -76,6 +76,9 @@
 / {
     // Activate ADJUST layer by pressing raise and lower
 
+    /*
+     * behavior
+     */
     behaviors {
         hm_l: homerow_mods_left {
             compatible = "zmk,behavior-hold-tap";
@@ -259,10 +262,14 @@
         device = <&msc3>;
     };
 
+    /*
+     * combo
+     */
     combos {
         compatible = "zmk,combos";
 
         /* Left Top Row */
+#if 0
         cb_tabq {
             bindings = <&none>;
             key-positions = <0 1>;
@@ -270,15 +277,16 @@
             require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
         };
 
+#endif
         cb_qw {
-            bindings = <&kp K_APP>;
+            bindings = <&mkp MB2>;
             key-positions = <1 2>;
             timeout-ms = <COMBO_TIMEOUT>;
             require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
         };
 
         cb_we {
-            bindings = <&kp ESC>;
+            bindings = <&mkp MB3>;
             key-positions = <2 3>;
             timeout-ms = <COMBO_TIMEOUT>;
             require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
@@ -286,19 +294,60 @@
         };
 
         cb_er {
-            bindings = <&kp ENTER>;
+            bindings = <&mkp MB1>;
             key-positions = <3 4>;
             timeout-ms = <COMBO_TIMEOUT>;
             require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
             //layers = <0>;
         };
 
+#if 0
         cb_rt {
-            bindings = <&kp DELETE>;
+            bindings = <&none>;
             key-positions = <4 5>;
             timeout-ms = <COMBO_TIMEOUT>;
             require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
             //layers = <0>;
+        };
+#endif
+
+        /* Left Home Row */
+        // 未割り当て(&none)の予約枠。有効にすると同時押しでキーが消えるため無効化。使うときは #if 0 を外して bindings を設定する。
+#if 0
+        cb_ctla {
+            bindings = <&none>;
+            key-positions = <12 13>;
+            timeout-ms = <COMBO_TIMEOUT>;
+            require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
+        };
+
+        cb_as {
+            bindings = <&none>;
+            key-positions = <13 14>;
+            timeout-ms = <COMBO_TIMEOUT>;
+            require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
+        };
+#endif
+
+        cb_sd {
+            bindings = <&kp ESC>;
+            key-positions = <14 15>;
+            timeout-ms = <COMBO_TIMEOUT>;
+            require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
+        };
+
+        cb_df {
+            bindings = <&kp ENTER>;
+            key-positions = <15 16>;
+            timeout-ms = <COMBO_TIMEOUT>;
+            require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
+        };
+
+        cb_fg {
+            bindings = <&kp K_APP>;
+            key-positions = <16 17>;
+            timeout-ms = <COMBO_TIMEOUT>;
+            require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
         };
 
         /* Left Bottom Row */
@@ -367,18 +416,57 @@
         };
 
         cb_op {
-            bindings = <&mkp MB2>;
+            bindings = <&mkp MB3>;
             key-positions = <9 10>;
             timeout-ms = <COMBO_TIMEOUT>;
             require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
         };
 
         cb_pat {
-            bindings = <&mkp MB3>;
+            bindings = <&mkp MB2>;
             key-positions = <10 11>;
             timeout-ms = <COMBO_TIMEOUT>;
             require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
         };
+
+        /* Right Home Row */
+        // 未割り当て(&none)の予約枠。有効にすると同時押しでキーが消えるため無効化。使うときは #if 0 を外して bindings を設定する。
+        cb_hj {
+            bindings = <&mkp MB2>;
+            key-positions = <18 19>;
+            timeout-ms = <COMBO_TIMEOUT>;
+            require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
+        };
+
+        cb_jk {
+            bindings = <&mkp MB1>;
+            key-positions = <19 20>;
+            timeout-ms = <COMBO_TIMEOUT>;
+            require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
+        };
+
+        cb_kl {
+            bindings = <&mkp MB3>;
+            key-positions = <20 21>;
+            timeout-ms = <COMBO_TIMEOUT>;
+            require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
+        };
+
+#if 0
+        cb_lsemi {
+            bindings = <&none>;
+            key-positions = <21 22>;
+            timeout-ms = <COMBO_TIMEOUT>;
+            require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
+        };
+
+        cb_semicln {
+            bindings = <&none>;
+            key-positions = <22 23>;
+            timeout-ms = <COMBO_TIMEOUT>;
+            require-prior-idle-ms = <COMBO_PRIOR_IDLE>;
+        };
+#endif
 
         /* Right Bottom Row */
         // 未割り当て(&none)の予約枠。有効にすると同時押しでキーが消えるため無効化。使うときは #if 0 を外して bindings を設定する。
@@ -426,12 +514,12 @@
         default_layer {
             display-name = "Base";
 
-            // ------------------------------------------------------------------------------------------------------------
-            // |   `   |  1  |  2  |  3   |  4   |  5   |                   |  6   |  7    |  8    |  9   |   0   |       |
-            // |  ESC  |  Q  |  W  |  E   |  R   |  T   |                   |  Y   |  U    |  I    |  O   |   P   | BKSPC |
-            // |  TAB  |  A  |  S  |  D   |  F   |  G   |                   |  H   |  J    |  K    |  L   |   ;   |   '   |
-            // | SHIFT |  Z  |  X  |  C   |  V   |  B   |  MUTE  |  |       |  N   |  M    |  ,    |  .   |   /   | SHIFT |
-            //               | GUI | ALT  | CTRL | LOWER|  ENTER |  | SPACE | RAISE| CTRL  | ALT   | GUI  |
+            // タップ/ホールド (C+S: Ctrl+Shift, ADJ: ADJUST, RAI: RAISE, RA2: RAISE2, LOW: LOWER, LO2: LOWER2, NAV: NAVI, NA2: NAVI2)
+            // ------------------------------------------------------------------------------------------------------------------------------------------------
+            // | TAB/ADJ |    Q    |    W    |    E    |    R    |    T    |                      |    Y    |    U    |    I    |    O    |    P    |  @/ADJ  |
+            // |   CTRL  |  A/GUI  |  S/ALT  |  D/CTL  |  F/SFT  |  G/C+S  |                      |  H/C+S  |  J/SFT  |  K/CTL  |  L/ALT  |  ;/GUI  |  :/CTL  |
+            // |  SHIFT  |  Z/GUI  |  X/ALT  |  C/CTL  |  V/SFT  |  B/C+S  |   MUTE  |  |   MENU  |  N/C+S  |  M/SFT  |  ,/CTL  |  ./ALT  |  //GUI  |  \/SFT  |
+            // |   CTRL  |   ALT   |   GUI   |  BS/RAI | SPC/LOW | F13/NAV |                      | ENT/RA2 | SPC/LO2 | F14/NA2 |   GUI   |   ALT   |   CTRL  |
 
             bindings = <
 &lt_adjust L_ADJUST TAB &kp Q         &kp W         &kp E                       &kp R                    &kp T                                           &kp Y                    &kp U                    &kp I                 &kp O          &kp P             &lt_adjust L_ADJUST LEFT_BRACKET
@@ -445,6 +533,14 @@
 
         default2_layer {
             display-name = "Base_woHRM";
+
+            // 空欄: &trans
+            // ----------------------------------------------------------------------------------------
+            // |     |  Q  |  W  |  E  |  R  |  T  |              |  Y  |  U  |  I  |  O  |  P  |     |
+            // |     |  A  |  S  |  D  |  F  |  G  |              |  H  |  J  |  K  |  L  |  ;  |     |
+            // |     |  Z  |  X  |  C  |  V  |  B  |     |  |     |  N  |  M  |  ,  |  .  |  /  |     |
+            // |     |     |     |     |     |     |              |     |     |     |     |     |     |
+
             bindings = <
 &trans      &kp Q         &kp W     &kp E        &kp R     &kp T                     &kp Y     &kp U    &kp I      &kp O      &kp P          &trans
 &trans      &kp A         &kp S     &kp D        &kp F     &kp G                     &kp H     &kp J    &kp K      &kp L      &kp SEMICOLON  &trans
@@ -459,12 +555,12 @@
             display-name = "Lower";
 
             // TODO: Some binds are waiting for shifted keycode support.
-            // -------------------------------
-            // |       |  F1 |  F2 |  F3  |  F4  |  F5  |                   |  F6  |  F7   |  F8   |  F9  |  F10  |  F11  |
-            // |   `   |  1  |  2  |  3   |  4   |  5   |                   |  6   |  7    |  8    |  9   |   0   |  F12  |
-            // |       |  !  |  @  |  #   |  $   |  %   |                   |  ^   |  &    |  *    |  (   |   )   |   |   |
-            // |       |  =  |  -  |  +   |  {   |  }   |        |  |       |  [   |  ]    |  ;    |  :   |   \   |       |
-            //               |     |      |      |      |        |  |       |      |       |       |      |
+            // 空欄: &trans / --: &none / タップ/ホールド。記号はJIS配列での入力文字
+            // --------------------------------------------------------------------------------------------------------------------
+            // |   |   |   "   |  HOME |   UP  |  END  |  PGUP |                  |   [   |   (   |   )   |   ]   |   -   |   =   |
+            // |       |  ZKHK |  LEFT |  DOWN | RIGHT |  PGDN |                  | BKSPC |  ESC  |  DEL  |  HENK |  MHEN | '/CTL |
+            // |       |   !   |   #   |   $   |   %   |   ~   |       |  |       |   _   | ENTER |   {   |   }   |   &   | ^/SFT |
+            // |       |       |       |       |       |       |                  |       |       |       |       |       |       |
 
             bindings = <
 &kp LS(INT_YEN)  &kp LS(N2)       &kp HOME  &kp UP_ARROW  &kp END      &kp PAGE_UP                    &kp RIGHT_BRACKET  &kp LS(N8)  &kp LS(N9)             &kp BACKSLASH     &kp MINUS   &kp LS(MINUS)
@@ -480,12 +576,12 @@
             display-name = "Lower";
 
             // TODO: Some binds are waiting for shifted keycode support.
-            // -------------------------------
-            // |       |  F1 |  F2 |  F3  |  F4  |  F5  |                   |  F6  |  F7   |  F8   |  F9  |  F10  |  F11  |
-            // |   `   |  1  |  2  |  3   |  4   |  5   |                   |  6   |  7    |  8    |  9   |   0   |  F12  |
-            // |       |  !  |  @  |  #   |  $   |  %   |                   |  ^   |  &    |  *    |  (   |   )   |   |   |
-            // |       |  =  |  -  |  +   |  {   |  }   |        |  |       |  [   |  ]    |  ;    |  :   |   \   |       |
-            //               |     |      |      |      |        |  |       |      |       |       |      |
+            // 空欄: &trans / --: &none / タップ/ホールド。記号はJIS配列での入力文字
+            // --------------------------------------------------------------------------------------------------------------------
+            // |   |   |   "   |  HOME |   UP  |  END  |  PGUP |                  |   [   |   (   |   )   |   ]   |   -   |   =   |
+            // |       |  ZKHK |  LEFT |  DOWN | RIGHT |  PGDN |                  | BKSPC |  ESC  |  DEL  |  HENK |  MHEN | '/CTL |
+            // |       |   !   |   #   |   $   |   %   |   ~   |       |  |       |   _   | ENTER |   {   |   }   |   &   | ^/SFT |
+            // |       |       |       |       |       |       |                  |       |       |       |       |       |       |
 
             bindings = <
 &kp LS(INT_YEN)  &kp LS(N2)       &kp HOME  &kp UP_ARROW  &kp END      &kp PAGE_UP                    &kp RIGHT_BRACKET  &kp LS(N8)  &kp LS(N9)             &kp BACKSLASH     &kp MINUS   &kp LS(MINUS)
@@ -500,12 +596,12 @@
         Raise_layer {
             display-name = "Raise";
 
-            // ------------------------------------------------------------------------------------------------------------
-            // | BTCLR | BT1  | BT2  |  BT3  |  BT4  |  BT5 |                |      |      |       |      |       |       |
-            // |       | INS  | PSCR | GUI   |       |      |                | PGUP |      |   ^   |      |       |       |
-            // |       | ALT  | CTRL | SHIFT |       | CAPS |                | PGDN |   <- |   v   |  ->  |  DEL  | BKSPC |
-            // |       | UNDO | CUT  | COPY  | PASTE |      |      |  |      |      |      |       |      |       |       |
-            //                |      |       |       |      |      |  |      |      |      |       |      |
+            // 空欄: &trans / --: &none
+            // ----------------------------------------------------------------------------------------------------------------------------------
+            // |  F12   |   F1   |   F2   |   F3   |   F4   |   F5   |                    |   F6   |   F7   |   F8   |   F9   |  F10   |  F11   |
+            // |        |   1    |   2    |   3    |   4    |   5    |                    |   6    |   7    |   8    |   9    |   0    |  CTRL  |
+            // |        |        |   --   |   --   |  MENU  |  PSCR  |        |  |        | A+PSCR |   --   |   --   |   --   |   --   | SHIFT  |
+            // |        |        |        |        |        |        |                    |        |        |        |        |        |        |
 
             bindings = <
 &kp F12     &kp F1   &kp F2   &kp F3   &kp F4     &kp F5                           &kp F6               &kp F7   &kp F8   &kp F9   &kp F10  &kp F11
@@ -520,12 +616,12 @@
         Raise2_layer {
             display-name = "Raise";
 
-            // ------------------------------------------------------------------------------------------------------------
-            // | BTCLR | BT1  | BT2  |  BT3  |  BT4  |  BT5 |                |      |      |       |      |       |       |
-            // |       | INS  | PSCR | GUI   |       |      |                | PGUP |      |   ^   |      |       |       |
-            // |       | ALT  | CTRL | SHIFT |       | CAPS |                | PGDN |   <- |   v   |  ->  |  DEL  | BKSPC |
-            // |       | UNDO | CUT  | COPY  | PASTE |      |      |  |      |      |      |       |      |       |       |
-            //                |      |       |       |      |      |  |      |      |      |       |      |
+            // 空欄: &trans / --: &none
+            // ----------------------------------------------------------------------------------------------------------------------------------
+            // |  F12   |   F1   |   F2   |   F3   |   F4   |   F5   |                    |   F6   |   F7   |   F8   |   F9   |  F10   |  F11   |
+            // |        |   1    |   2    |   3    |   4    |   5    |                    |   6    |   7    |   8    |   9    |   0    |  CTRL  |
+            // |        |        |   --   |   --   |  MENU  |  PSCR  |        |  |        | A+PSCR |   --   |   --   |   --   |   --   | SHIFT  |
+            // |        |        |        |        |        |        |                    |        |        |        |        |        |        |
 
             bindings = <
 &kp F12     &kp F1   &kp F2   &kp F3   &kp F4     &kp F5                           &kp F6               &kp F7   &kp F8   &kp F9   &kp F10  &kp F11
@@ -540,12 +636,12 @@
         Adjust_layer {
             display-name = "Adjust";
 
-            // ----------------------------------------------------------------------------------------------------------------------------
-            // | BTCLR  |  BT1    |  BT2    |   BT3   |   BT4   |   BT5   |                  |      |      |       |      |       |       |
-            // | moDEBUG| RGB_HUD | RGB_HUI | RGB_SAD | RGB_SAI | RGB_EFF |                  |      |      |       |      |       |       |
-            // | EXTPWR | RGB_BRD | RGB_BRI |         |         |         |                  |      |      |       |      |       |       |
-            // |        |         |         |         |         |         | RGB_TOG | |      |      |      |       |      |       |       |
-            //                    |         |         |         |         |         | |      |      |      |       |      |
+            // 空欄: &trans / --: &none
+            // --------------------------------------------------------------------------------------------------------------------
+            // |   --  |  BASE | BASE2 |   --  |   --  | RESET |                  | RESET |   --  |   --  |   --  |   --  |   --  |
+            // |   --  |   --  |   --  |   --  |   --  |  BOOT |                  |  BOOT |   --  |   --  |   --  |   --  |   --  |
+            // |   --  |   --  |   --  | PAUSE | SCRLK |  INS  |       |  |       |   --  |   --  |   --  |   --  |   --  |   --  |
+            // |   --  |   --  |   --  |   --  |   --  |   --  |                  |   --  |   --  |   --  |   --  |   --  |   --  |
 
             bindings = <
 &none  &to L_BASE &to L_BASE2 &none           &none          &sys_reset                   &sys_reset   &none  &none  &none  &none  &none
@@ -557,10 +653,18 @@
 
         Navi_layer {
             display-name = "Navi";
+
+            // 空欄: &trans / --: &none
+            // --------------------------------------------------------------------------------------------------------------------
+            // | BTCLR |  MB3  |  MB2  |   UP  |  MB1  | WH_UP |                  | WH_UP |  MB1  |   UP  |  MB2  |  MB3  |   --  |
+            // |  BT2  |   --  |  LEFT |  DOWN | RIGHT | WH_DN |                  | WH_DN |  LEFT |  DOWN | RIGHT |   --  |   --  |
+            // |  BT1  |   --  |   --  |   --  |  WH_R |  WH_L |       |  |       |  WH_L |  WH_R |   --  |   --  |   --  |   --  |
+            // |  BT0  |   --  |   --  |   --  |   --  | DEBUG |                  |   --  |   --  |   --  |   --  |   --  |   --  |
+
             bindings = <
 &bt BT_CLR   &mkp MB3  &mkp MB2        &mmv MOVE_UP    &mkp MB1         &msc SCRL_UP                     &msc SCRL_UP    &mkp MB1        &mmv MOVE_UP    &mkp MB2        &mkp MB3 &none
 &bt BT_SEL 2 &none     &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &msc SCRL_DOWN                   &msc SCRL_DOWN  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT &none    &none
-&bt BT_SEL 1 &none     &none           &none           &msc SCRL_RIGHT  &msc SCRL_RIGHT  &trans  &trans  &msc SCRL_LEFT  &msc SCRL_RIGHT &none           &none           &none    &none
+&bt BT_SEL 1 &none     &none           &none           &msc SCRL_RIGHT  &msc SCRL_LEFT   &trans  &trans  &msc SCRL_LEFT  &msc SCRL_RIGHT &none           &none           &none    &none
 &bt BT_SEL 0 &none     &none           &none           &none            &mo L_DEBUG                      &none           &none           &none           &none           &none    &none
             >;
         };
@@ -568,23 +672,31 @@
         Navi2_layer {
             display-name = "Navi2";
 
-            // ----------------------------------------------------------------------------------------------------------------------------
-            // | BTCLR  |  BT1    |  BT2    |   BT3   |   BT4   |   BT5   |                  |      |      |       |      |       |       |
-            // | EXTPWR | BTCLR | RGB_HUI | RGB_SAD | RGB_SAI | RGB_EFF |                  |      |      |       |      |       |       |
-            // |        | RGB_BRD | RGB_BRI |         |         |         |                  |      |      |       |      |       |       |
-            // |        |         |         |         |         |         | RGB_TOG | |      |      |      |       |      |       |       |
-            //                    |         |         |         |         |         | |      |      |      |       |      |
+            // 空欄: &trans / --: &none
+            // --------------------------------------------------------------------------------------------------------------------
+            // | BTCLR |  MB3  |  MB2  |   UP  |  MB1  | WH_UP |                  | WH_UP |  MB1  |   UP  |  MB2  |  MB3  |   --  |
+            // |  BT2  |   --  |  LEFT |  DOWN | RIGHT | WH_DN |                  | WH_DN |  LEFT |  DOWN | RIGHT |   --  |   --  |
+            // |  BT1  |   --  |   --  |   --  |  WH_R |  WH_L |       |  |       |  WH_L |  WH_R |   --  |   --  |   --  |   --  |
+            // |  BT0  |   --  |   --  |   --  |   --  | DEBUG |                  |   --  |   --  |   --  |   --  |   --  |   --  |
 
             bindings = <
 &bt BT_CLR   &mkp MB3  &mkp MB2        &mmv MOVE_UP    &mkp MB1         &msc SCRL_UP                     &msc SCRL_UP    &mkp MB1        &mmv MOVE_UP    &mkp MB2        &mkp MB3 &none
 &bt BT_SEL 2 &none     &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &msc SCRL_DOWN                   &msc SCRL_DOWN  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT &none    &none
-&bt BT_SEL 1 &none     &none           &none           &msc SCRL_RIGHT  &msc SCRL_RIGHT  &trans  &trans  &msc SCRL_LEFT  &msc SCRL_RIGHT &none           &none           &none    &none
+&bt BT_SEL 1 &none     &none           &none           &msc SCRL_RIGHT  &msc SCRL_LEFT   &trans  &trans  &msc SCRL_LEFT  &msc SCRL_RIGHT &none           &none           &none    &none
 &bt BT_SEL 0 &none     &none           &none           &none            &mo L_DEBUG                      &none           &none           &none           &none           &none    &none
             >;
         };
 
         Debug_layer {
             display-name = "Debug";
+
+            // 空欄: &trans
+            // ----------------------------------------------------------------------------------------------------------------------------------
+            // |  BT0   |  BT1   |  BT2   |  BT3   |  BT4   |  BT5   |                    |        |        |        |        |        |        |
+            // | DISC0  | DISC1  | DISC2  | DISC3  | DISC4  | DISC5  |                    |        |        |        |        |        |        |
+            // | CLRALL |        |        |        |        |        |        |  |        |        |        |        |        |        |        |
+            // |        |        |        |        |        |        |                    |        |        |        |        |        |        |
+
             bindings = <
 &bt BT_SEL 0    &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &bt BT_SEL 5                  &trans  &trans  &trans  &trans  &trans  &trans
 &bt BT_DISC 0   &bt BT_DISC 1 &bt BT_DISC 2 &bt BT_DISC 3 &bt BT_DISC 4 &bt BT_DISC 5                 &trans  &trans  &trans  &trans  &trans  &trans
